@@ -1,0 +1,46 @@
+-- return {
+--   {
+--     "MeanderingProgrammer/render-markdown.nvim",
+--     dependencies = { 
+--       "nvim-treesitter/nvim-treesitter", 
+--       "echasnovski/mini.nvim",
+--       -- 新增图片渲染依赖：image.nvim（核心要后端）
+--       {
+--         "3rd/image.nvim",
+--         dependencies = "nvim-lua/plenary.nvim",
+--         config = function()
+--           require("image").setup({
+--             -- 根据选择适合你终端的后端（必选）
+--             -- 推荐：Kitty 终端用 "kitty"，WezTerm 用 "wezterm"，其他用 "ueberzug"
+--             backend = "ueberzug", -- 根据终端类型修改这里
+--             max_width = 100,   -- 图片最大宽度（字符数）
+--             max_height = 20,   -- 图片最大高度（字符数）
+--           })
+--         end,
+--       }
+--     },
+--     opts = {
+--       enabled = true,
+--       file_types = { "markdown" },
+--       latex = { 
+--         enabled = true, 
+--         converter = "latex2text" 
+--       },
+--       -- 图片预览配置（关键修改）
+--       images = {
+--         enabled = true,
+--         width = "80%",       -- 图片宽度设为窗口的 80%（比 auto 更稳定）
+--         height = "auto",
+--         default_extension = "jpg", -- 优先支持 jpg（根据你的需求调整）
+--         -- 启用远程图片加载（如从网络链接加载图片）
+--         download_remote = true,
+--         -- 图片加载超时（毫秒）
+--         load_timeout = 5000,
+--       },
+--     },
+--     keys = {
+--       { "<leader>mR", "<cmd>RenderMarkdown toggle<cr>", desc = "Toggle Markdown Preview" },
+--     },
+--   },
+-- }
+--
